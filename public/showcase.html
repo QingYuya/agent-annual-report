@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGY 星辰形象官方展厅 · 2026 Agent Land</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "/vendor/gsap/index.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --font-display: 'SF Pro Display', 'Segoe UI Variable Display', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-body: 'PingFang SC', 'Segoe UI Variable Text', 'Microsoft YaHei', system-ui, sans-serif;
+      --text-heading: 1.375rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --bg-top: #dcefff;
+      --bg-bottom: #f6f9ff;
+      --surface: rgba(255, 255, 255, 0.84);
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --accent: #3b5bfd;
+      --divider: rgba(15, 23, 42, 0.08);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.night {
+      --bg-top: #070d22;
+      --bg-bottom: #131a3a;
+      --surface: rgba(18, 24, 54, 0.86);
+      --ink: #f8fafc;
+      --ink-muted: #94a3b8;
+      --accent: #818cf8;
+      --divider: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s var(--ease-out), color 0.35s var(--ease-out);
+    }
+
+    /* Single-line sticky header with clean separation on scroll */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px clamp(18px, 4vw, 48px);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+    header.scrolled {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border-bottom-color: var(--divider);
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Connected Segmented Control (zero button wall!) */
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    body.night .segmented { background: rgba(255, 255, 255, 0.1); }
+    .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+    .segmented label {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .segmented input:checked + label {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    }
+
+    .nav-cta {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 180ms var(--ease-out);
+    }
+    .nav-cta:hover { opacity: 0.78; }
+
+    /* Direct Editorial Masthead + Gallery (opens immediately into live visual collection!) */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 36px) clamp(18px, 4vw, 48px) 72px;
+    }
+    .masthead {
+      max-width: 680px;
+      margin-bottom: clamp(24px, 4vw, 42px);
+    }
+    .masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+    .masthead p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* 3-Column Studio Collectible Grid with Magnetic 3D Holo-Tilt */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    .toy-card {
+      --mx: 50%;
+      --my: 35%;
+      --holo-opacity: 0;
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.07);
+      cursor: pointer;
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+    .toy-card:hover {
+      border-color: rgba(99, 102, 241, 0.42);
+      box-shadow: 0 28px 68px rgba(59, 91, 253, 0.16);
+    }
+    .toy-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--holo-opacity);
+      mix-blend-mode: soft-light;
+      background:
+        radial-gradient(circle 260px at var(--mx) var(--my), rgba(255, 255, 255, 0.72), transparent 68%),
+        linear-gradient(125deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.25), rgba(250, 204, 21, 0.18));
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .toy-visual {
+      position: relative;
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.9), rgba(215, 235, 255, 0.55));
+    }
+    body.night .toy-visual {
+      background: radial-gradient(circle at 50% 38%, rgba(45, 58, 120, 0.7), rgba(14, 19, 44, 0.95));
+    }
+    .toy-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 420ms var(--ease-out);
+    }
+    .toy-card:hover .toy-visual img {
+      transform: scale(1.045);
+    }
+
+    .toy-meta {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .toy-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toy-name {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .toy-world {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .toy-desc {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-top: 2px;
+    }
+
+    /* Spotlight Detail Inspector Modal (<dialog>) */
+    dialog {
+      margin: auto;
+      width: min(860px, 94vw);
+      border-radius: 28px;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 32px 96px rgba(7, 13, 34, 0.42);
+      backdrop-filter: blur(22px);
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgba(7, 13, 34, 0.62);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+    @media (max-width: 720px) {
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+    .modal-art-wrap {
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, rgba(125, 211, 252, 0.32), rgba(139, 92, 246, 0.14));
+    }
+    .modal-holo-stage {
+      --mx: 50%;
+      --my: 40%;
+      --holo-opacity: 0.4;
+      width: min(320px, 100%);
+      aspect-ratio: 3 / 4;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 26px 64px rgba(15, 23, 42, 0.25);
+      will-change: transform;
+    }
+    .modal-holo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-holo-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--holo-opacity);
+      mix-blend-mode: color-dodge;
+      background: radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 255, 255, 0.48), transparent 68%);
+    }
+
+    .modal-copy {
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    body.night .close-btn { background: rgba(255, 255, 255, 0.12); }
+    .modal-copy h1 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .modal-world {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .modal-desc {
+      margin-top: 14px;
+      font-size: var(--text-body);
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+    .modal-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+    .modal-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <a class="wordmark" href="/index.html">2026 Agent Land</a>
+    <div class="header-right">
+      <div class="segmented" role="radiogroup" aria-label="展厅氛围">
+        <input type="radio" name="mood" id="mood-day" value="day" checked />
+        <label for="mood-day">晴空</label>
+        <input type="radio" name="mood" id="mood-night" value="night" />
+        <label for="mood-night">午夜</label>
+      </div>
+      <a class="nav-cta" href="/index.html">进入 AGY 年度报告 →</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="masthead">
+      <h1>AGY 官方星辰形象 · 全系列盲盒陈列</h1>
+      <p>无论统计哪个 AI Agent（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 或 TRAE），年度报告现已统一采用 AGY 星辰萌宠作为官方主角。下方精选官方原版、热门职业换装与两款限定特殊材质 SSR 隐藏款，点击任意展品可放大检视 3D 全息光影。</p>
+    </div>
+
+    <section class="gallery-grid" id="gallery-grid" aria-label="Agent 形象列表"></section>
+  </main>
+
+  <dialog id="detail-dialog" closedby="any" aria-labelledby="detail-title">
+    <div class="modal-grid">
+      <div class="modal-art-wrap">
+        <div class="modal-holo-stage" id="modal-holo">
+          <img id="detail-img" src="" alt="" />
+        </div>
+      </div>
+      <div class="modal-copy">
+        <button type="button" class="close-btn" id="close-detail" aria-label="关闭弹窗">×</button>
+        <div>
+          <h1 id="detail-title">Antigravity</h1>
+          <div class="modal-world" id="detail-world">Antigravity Land</div>
+          <p class="modal-desc" id="detail-desc"></p>
+          <p class="modal-desc" style="font-size:var(--text-sm);margin-top:16px;">在左侧形象卡片上移动鼠标，即可交互查看 3D 视差倾斜与全息高光反射。</p>
+        </div>
+        <a id="detail-launch" href="/index.html" class="modal-btn">以此形象预览我的 2026 年度报告</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import gsap from 'gsap';
+    import { attachHoloTilt } from '/js/holo-tilt.js';
+
+    const AGENTS = [
+      {
+        id: 'antigravity',
+        persona: 'multi_agent_architect',
+        name: '官方标准形象 · 星辰领航员',
+        world: 'Antigravity Original',
+        img: '/assets/mascots/antigravity.jpg',
+        desc: '全生态统一官方主角：珍珠幻彩星芒头盔、双弯纹角、额头与胸口四芒星徽、星空大眼与透明肩环。',
+      },
+      {
+        id: 'antigravity',
+        persona: 'freestyle_builder',
+        name: '快闪建造师 · 职业换装',
+        world: 'Freestyle Builder',
+        img: '/assets/personas/freestyle_builder.jpg',
+        desc: '俏皮 Wink 眨单眼笑，身着橄榄绿画师围裙，高举彩绘大画笔搭建糖果色微缩木亭。',
+      },
+      {
+        id: 'antigravity',
+        persona: 'midnight_alchemist',
+        name: '深夜代码炼金师 · 职业换装',
+        world: 'Midnight Alchemist',
+        img: '/assets/personas/midnight_alchemist.jpg',
+        desc: '深紫星纹丝绒小披风配金色星扣，双手轻捧冒泡发光的金色星辰代码药水瓶。',
+      },
+      {
+        id: 'antigravity',
+        persona: 'bug_terminator',
+        name: 'Bug 终结猎手 · 职业换装',
+        world: 'Bug Terminator',
+        img: '/assets/personas/bug_terminator.jpg',
+        desc: '专注微勾唇侦探造型，轻推霓虹赤金战术单片镜，手提装有可爱七星瓢虫的观察瓶。',
+      },
+      {
+        id: 'antigravity',
+        persona: 'eternal_voyager',
+        name: '全勤星港守望者 · SSR',
+        world: 'Obsidian Gold Edition',
+        img: '/assets/personas/eternal_voyager_ssr.jpg',
+        desc: '限定黑曜石镜面电镀与透明琥珀流金材质，执握黄金时间沙漏悬浮于金色星轨之中。',
+      },
+      {
+        id: 'antigravity',
+        persona: 'gigatoken_creator',
+        name: '十亿级造物主 · SSR',
+        world: 'Crystal Galaxy Edition',
+        img: '/assets/personas/gigatoken_creator_ssr.jpg',
+        desc: '限定全透明钻石水晶本体，体内封装璀璨旋转银河，展开彩虹棱镜水晶光翼。',
+      },
+    ];
+
+    const grid = document.getElementById('gallery-grid');
+    const dialog = document.getElementById('detail-dialog');
+    attachHoloTilt(document.getElementById('modal-holo'), { maxTilt: 14, scale: 1.03 });
+
+    for (const item of AGENTS) {
+      const card = document.createElement('article');
+      card.className = 'toy-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `查看 ${item.name} 详情`);
+      card.innerHTML = `
+        <div class="toy-visual">
+          <img src="${item.img}" alt="${item.name} 3D 潮玩形象" loading="lazy" />
+        </div>
+        <div class="toy-meta">
+          <div class="toy-row">
+            <h2 class="toy-name">${item.name}</h2>
+            <span class="toy-world">${item.world}</span>
+          </div>
+          <p class="toy-desc">${item.desc}</p>
+        </div>
+      `;
+      attachHoloTilt(card, { maxTilt: 9, scale: 1.018 });
+      const open = () => {
+        document.getElementById('detail-title').textContent = item.name;
+        document.getElementById('detail-world').textContent = item.world;
+        document.getElementById('detail-desc').textContent = item.desc;
+        document.getElementById('detail-img').src = item.img;
+        document.getElementById('detail-img').alt = `${item.name} 3D 潮玩形象`;
+        document.getElementById('detail-launch').href = `/index.html?agent=${item.id}&persona=${item.persona}&stage=7`;
+        dialog.showModal();
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      grid.appendChild(card);
+    }
+
+    // Staggered entrance animation
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.from('.toy-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.07,
+        ease: 'power3.out',
+      });
+    }
+
+    // Mood segmented toggle
+    document.querySelectorAll('input[name="mood"]').forEach((r) => {
+      r.addEventListener('change', (e) => {
+        document.body.classList.toggle('night', e.target.value === 'night');
+      });
+    });
+
+    // Header surface separation on scroll
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    document.getElementById('close-detail').addEventListener('click', () => dialog.close());
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let out = false;
+      const isOut = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dialog.addEventListener('pointerdown', (e) => { out = isOut(e); });
+      dialog.addEventListener('pointerup', (e) => { if (out && isOut(e)) dialog.close(); });
+    }
+  </script>
+</body>
+</html>

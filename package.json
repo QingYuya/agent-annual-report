@@ -1,0 +1,43 @@
+{
+  "name": "agent-annual-report",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "One-sentence universal interactive 2026 annual report generator for any AI Coding Agent (Antigravity, Claude Code, Codex, Cursor, TRAE, Gemini CLI, Git) with cinema WebGL, 10-persona holographic blind-box cards, CLI, and MCP server.",
+  "keywords": [
+    "ai-agent",
+    "annual-report",
+    "mcp",
+    "claude-code",
+    "cursor",
+    "trae",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "webgl"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/QingYuya/agent-annual-report.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "main": "server.mjs",
+  "bin": {
+    "agent-annual-report": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node bin/cli.mjs start",
+    "detect": "node bin/cli.mjs detect",
+    "scan": "node bin/cli.mjs scan --agent auto",
+    "serve": "node bin/cli.mjs serve",
+    "mcp": "node src/mcp-server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "gsap": "^3.14.2",
+    "three": "^0.183.2",
+    "zod": "^4.3.6"
+  }
+}
