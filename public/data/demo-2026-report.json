@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-24T00:00:00.000Z",
+  "agentId": "antigravity",
+  "agentName": "AI Coding Agent",
+  "landName": "AGENT LAND",
+  "year": 2026,
+  "user": {
+    "name": "Builder",
+    "plan": "Pro"
+  },
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-12-24"
+  },
+  "journey": {
+    "daysSinceFirst": 299,
+    "activeDays": 88,
+    "maxStreak": 12,
+    "mainConversations": 128,
+    "subagentConversations": 36,
+    "totalConversations": 164,
+    "scratchProjects": 14
+  },
+  "clock": {
+    "title": "午后漫游家",
+    "copy": "午后的阳光让人犯困，你的进度条和思维却始终在线",
+    "peakHourRange": "15:00-16:00",
+    "peakHour": 15,
+    "hourly": [1, 0, 0, 0, 0, 0, 0, 1, 3, 6, 9, 8, 5, 7, 12, 16, 14, 10, 7, 5, 6, 8, 5, 2],
+    "earliest": { "label": "4月12日 8点35分" },
+    "latestNight": { "label": "10月18日 1点12分" }
+  },
+  "compute": {
+    "userTurns": 420,
+    "modelTurns": 1280,
+    "totalRequests": 1280,
+    "totalTokens": 128500000,
+    "inputTokens": 24415000,
+    "outputTokens": 5140000,
+    "cacheTokens": 98945000,
+    "cacheHitRate": 77,
+    "booksEquivalent": 142.8
+  },
+  "peakDay": {
+    "dateKey": "2026-10-18",
+    "dateLabel": "10月18日",
+    "activeHours": 6.4,
+    "userTurns": 24,
+    "modelTurns": 92,
+    "conversations": 5,
+    "tokens": 11200000
+  },
+  "models": {
+    "count": 3,
+    "favorite": { "name": "Frontier Coding Model", "turns": 860, "tokens": 92000000, "days": 62 },
+    "list": [
+      { "name": "Frontier Coding Model", "turns": 860, "tokens": 92000000, "days": 62 },
+      { "name": "Fast Reasoning Model", "turns": 310, "tokens": 28500000, "days": 34 },
+      { "name": "Lite Helper Model", "turns": 110, "tokens": 8000000, "days": 18 }
+    ],
+    "languages": [
+      { "name": "TypeScript", "count": 96 },
+      { "name": "Python", "count": 72 },
+      { "name": "JavaScript", "count": 64 },
+      { "name": "HTML/CSS", "count": 48 },
+      { "name": "Go", "count": 21 }
+    ]
+  },
+  "toolchain": {
+    "totalToolCalls": 1640,
+    "mcpToolCalls": 120,
+    "subagentInvocations": 36,
+    "tools": [
+      { "name": "代码阅读", "count": 580 },
+      { "name": "代码编写", "count": 460 },
+      { "name": "终端命令", "count": 320 },
+      { "name": "代码检索", "count": 280 }
+    ],
+    "mcpServers": [],
+    "subagents": [],
+    "catchphrases": [
+      { "label": "继续", "count": 26 },
+      { "label": "再优化一下", "count": 18 },
+      { "label": "看看报错", "count": 14 },
+      { "label": "帮我分析", "count": 11 },
+      { "label": "生成页面", "count": 9 }
+    ]
+  },
+  "persona": {
+    "id": "multi_agent_architect",
+    "tier": "standard",
+    "title": "多核星航架构师",
+    "en": "MULTI-AGENT ARCHITECT",
+    "desc": "一人就是一支全栈战队！你指挥 Subagent 与工具链协同作战，让复杂创意瞬间落地。"
+  }
+}

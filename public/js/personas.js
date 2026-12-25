@@ -9,6 +9,11 @@ export const PERSONAS = [
     trigger: 'Subagent ≥ 15 或 MCP ≥ 30',
     poseHint: '自信微笑 · 展开全息蓝图与水晶亭',
     desc: '一人就是一支全栈战队！你指挥 Subagent 与工具链协同作战，让复杂创意瞬间落地。',
+    office: {
+      title: '多核效率指挥官',
+      en: 'MULTI-AGENT COMMANDER',
+      desc: '一人就是一支全能项目组！你调度多个 AI 搭档并行调研、制表与成稿，让复杂任务丝滑交付。',
+    },
     accent: '#7dd3fc',
     subColor: '#c4b5fd',
     cardBg: 'linear-gradient(155deg, #1b2248 0%, #101633 65%, #23184c 100%)',
@@ -29,7 +34,12 @@ export const PERSONAS = [
     en: 'FREESTYLE BUILDER',
     trigger: '实验项目 ≥ 8 或高频页面构建',
     poseHint: '俏皮 Wink 笑 · 高举画笔搭积木亭',
-    desc: '灵感随时冒泡，创意说造就造，别人在随便逛逛，你来给整座星港添砖加瓦。',
+    desc: '灵感随时冒泡，创意说造就造，别人在随便逛逛，你来给整座乐园添砖加瓦。',
+    office: {
+      title: '快闪提案魔法师',
+      en: 'FREESTYLE CREATOR',
+      desc: '灵感随时冒泡，方案说成稿就成稿，别人还在打腹稿，你已经交出惊艳全场的作品。',
+    },
     accent: '#5eead4',
     subColor: '#99f6e4',
     cardBg: 'linear-gradient(155deg, #0f2c3f 0%, #0d1d34 62%, #1e1b4b 100%)',
@@ -51,6 +61,11 @@ export const PERSONAS = [
     trigger: '22:00–04:00 深夜活跃占比最高',
     poseHint: '神秘星眸笑 · 捧发光星辰药水瓶',
     desc: '万籁俱寂的星夜才是你的主战场，在月光与微光终端之间把灵感炼成黄金。',
+    office: {
+      title: '深夜灵感炼金师',
+      en: 'MIDNIGHT ALCHEMIST',
+      desc: '万籁俱寂的星夜才是你的主战场，在月光与台灯之间把零散资料炼成高光成稿。',
+    },
     accent: '#fcd34d',
     subColor: '#f5d0fe',
     cardBg: 'linear-gradient(155deg, #24143c 0%, #140d28 60%, #2c1630 100%)',
@@ -72,6 +87,11 @@ export const PERSONAS = [
     trigger: '年度累计吞吐 ≥ 2 亿 Token',
     poseHint: '热血欢呼 · 腾空冲刺聚能量核',
     desc: '上下文拉满、算力全速超频，别人还在构思草图，你已经把整套系统跑通上线。',
+    office: {
+      title: '超频产出引擎',
+      en: 'HYPERDRIVE ENGINE',
+      desc: '上下文拉满、产能全速超频，别人还在搜集资料，你已经把整套方案润色定稿。',
+    },
     accent: '#60a5fa',
     subColor: '#bae6fd',
     cardBg: 'linear-gradient(155deg, #0b2454 0%, #091736 62%, #0e2a5c 100%)',
@@ -93,6 +113,11 @@ export const PERSONAS = [
     trigger: '年度跨 4+ 种编程语言协作',
     poseHint: '星图披风 · 悬浮踏步举星盘罗盘',
     desc: '前端、后端、系统与脚本自由穿梭，在你眼里没有技术栈边界，只有想不想造。',
+    office: {
+      title: '跨域全能创作者',
+      en: 'CROSS-DOMAIN CREATOR',
+      desc: '文档、表格、PPT、调研与视觉多媒体自由穿梭，在你眼里没有工作流边界，只有想不想做。',
+    },
     accent: '#6ee7b7',
     subColor: '#a5f3fc',
     cardBg: 'linear-gradient(155deg, #0c2e33 0%, #0b1f2e 62%, #13294b 100%)',
@@ -114,6 +139,11 @@ export const PERSONAS = [
     trigger: '终端调试与排错指令高频',
     poseHint: '专注微勾唇 · 推目镜提红瓢虫瓶',
     desc: '报错日志从不让你退缩，红字刚闪过终端，你和搭档的精准修复方案已在路上。',
+    office: {
+      title: '细节纠偏猎手',
+      en: 'PRECISION FIXER',
+      desc: '错漏与逻辑盲点从不放过，再棘手的难题刚浮现，你和搭档的精准拆解方案已在路上。',
+    },
     accent: '#fda4af',
     subColor: '#fed7aa',
     cardBg: 'linear-gradient(155deg, #3b1325 0%, #1e0d1d 60%, #2d1424 100%)',
@@ -134,7 +164,12 @@ export const PERSONAS = [
     en: 'DAWN NAVIGATOR',
     trigger: '早间 06:00–10:59 为最高峰时段',
     poseHint: '弯眼元气笑 · 拎星光灯捧热咖啡',
-    desc: '晨光刚洒进代码库，你的灵感就已经满电起飞，是整座星港最早亮灯的领航人。',
+    desc: '晨光刚洒进代码库，你的灵感就已经满电起飞，是整座乐园最早亮灯的领航人。',
+    office: {
+      title: '晨曦早航家',
+      en: 'DAWN NAVIGATOR',
+      desc: '晨光刚照亮桌面，你的效率就已经满电起飞，是整座乐园最早亮灯的领航人。',
+    },
     accent: '#fdba74',
     subColor: '#fef08a',
     cardBg: 'linear-gradient(155deg, #3a231c 0%, #1d1a33 62%, #291c3a 100%)',
@@ -172,7 +207,7 @@ export const PERSONAS = [
     id: 'eternal_voyager',
     tier: 'secret',
     tierLabel: 'SSR 隐藏款 · 黑金电镀限定',
-    title: '全勤星港守望者',
+    title: '全勤时间守望者',
     en: 'ETERNAL VOYAGER · SSR',
     trigger: '隐藏条件：最长连续 ≥ 14 天或活跃 ≥ 100 天',
     poseHint: '曜黑镜面电镀 + 透明琥珀流金本体 · 金色星轨与时间沙漏',
@@ -232,8 +267,20 @@ export function getPersonaAuraSVG(motif, accent) {
   }
 }
 
+export function resolvePersonaVariant(persona, profile = 'developer', customCopy = null) {
+  if (!persona) return PERSONA_BY_ID.multi_agent_architect;
+  const variant = profile === 'office' && persona.office ? persona.office : persona;
+  return {
+    ...persona,
+    title: customCopy?.personaTitle || variant.title || persona.title,
+    en: customCopy?.personaEn || variant.en || persona.en,
+    desc: customCopy?.personaDesc || variant.desc || persona.desc,
+  };
+}
+
 export function matchPersonaFromStats(data) {
   if (!data) return PERSONA_BY_ID.multi_agent_architect;
+  const profile = data.profile || 'developer';
   const tokens = data.compute?.totalTokens || 0;
   const streak = data.journey?.maxStreak || 0;
   const activeDays = data.journey?.activeDays || 0;
@@ -241,17 +288,20 @@ export function matchPersonaFromStats(data) {
   const mcp = data.toolchain?.mcpToolCalls || 0;
   const peakHour = data.clock?.peakHour ?? 14;
   const langs = data.models?.languages?.length || 0;
+  const domains = data.models?.domains?.length || 0;
   const projects = data.journey?.scratchProjects || 0;
   const cacheRate = data.compute?.cacheHitRate || 0;
 
-  if (tokens >= 1_000_000_000) return PERSONA_BY_ID.gigatoken_creator;
-  if (streak >= 14 || activeDays >= 100) return PERSONA_BY_ID.eternal_voyager;
-  if (subagents >= 15 || mcp >= 30) return PERSONA_BY_ID.multi_agent_architect;
-  if (peakHour >= 22 || peakHour <= 4) return PERSONA_BY_ID.midnight_alchemist;
-  if (tokens >= 200_000_000) return PERSONA_BY_ID.hyperdrive_engine;
-  if (projects >= 8) return PERSONA_BY_ID.freestyle_builder;
-  if (langs >= 4) return PERSONA_BY_ID.polyglot_voyager;
-  if (peakHour >= 6 && peakHour <= 10) return PERSONA_BY_ID.dawn_navigator;
-  if (cacheRate >= 85) return PERSONA_BY_ID.prompt_minimalist;
-  return PERSONA_BY_ID.bug_terminator;
+  let base = PERSONA_BY_ID.bug_terminator;
+  if (tokens >= 1_000_000_000) base = PERSONA_BY_ID.gigatoken_creator;
+  else if (streak >= 14 || activeDays >= 100) base = PERSONA_BY_ID.eternal_voyager;
+  else if (subagents >= 15 || mcp >= 30) base = PERSONA_BY_ID.multi_agent_architect;
+  else if (peakHour >= 22 || peakHour <= 4) base = PERSONA_BY_ID.midnight_alchemist;
+  else if (tokens >= 200_000_000) base = PERSONA_BY_ID.hyperdrive_engine;
+  else if (projects >= 8) base = PERSONA_BY_ID.freestyle_builder;
+  else if (langs >= 4 || (profile === 'office' && domains >= 3)) base = PERSONA_BY_ID.polyglot_voyager;
+  else if (peakHour >= 6 && peakHour <= 10) base = PERSONA_BY_ID.dawn_navigator;
+  else if (cacheRate >= 85) base = PERSONA_BY_ID.prompt_minimalist;
+
+  return resolvePersonaVariant(base, profile, data.customCopy);
 }

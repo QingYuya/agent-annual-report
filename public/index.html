@@ -765,13 +765,15 @@
       <div class="cover-stage">
         <div>
           <h1 class="hero-title" id="cover-title">2026 Antigravity Land</h1>
-          <p class="hero-sub">基于你本机真实对话与工具轨迹生成的年度创造记忆</p>
+          <p class="hero-sub" id="cover-sub">基于你本机真实对话与工具轨迹生成的年度创造记忆</p>
         </div>
         <div class="cta-wrap">
           <button type="button" class="btn-primary" id="start-btn">开启年度旅程</button>
           <div class="privacy-note">
             <span>本地离线解析 · 零源码上传</span>
+            <button type="button" class="text-link" id="import-json-btn">导入本地 JSON</button>
             <button type="button" class="text-link" id="open-privacy-btn">数据说明</button>
+            <input type="file" id="import-json-input" accept=".json,application/json" hidden />
           </div>
         </div>
       </div>
@@ -781,25 +783,25 @@
     <section class="slide" data-stage="1">
       <div class="dual-stage">
         <div class="wing wing-left">
-          <h2>亲爱的 <span id="s1-user">Builder</span>，这是你抵达星港的第 <span class="num" data-count="daysSinceFirst">1</span> 天</h2>
+          <h2>亲爱的 <span id="s1-user">Builder</span>，这是与 <span id="s1-agent-name">AI 搭档</span> 相伴的第 <span class="num" data-count="daysSinceFirst">1</span> 天</h2>
           <p>从 <span id="s1-first-date">今年</span> 第一次启程，这段旅程里有 <span class="num" data-count="activeDays">1</span> 天都留下了你探索与创造的足迹。</p>
-          <p class="note">隔三差五来逛逛，每一次都踩在灵感冒泡的节拍上。</p>
+          <p class="note" id="s1-note">隔三差五来逛逛，每一次都踩在灵感冒泡的节拍上。</p>
           <div class="inline-stats">
-            <div class="inline-stat"><strong data-count="mainConversations">29</strong><span>主线探索对话</span></div>
-            <div class="inline-stat"><strong data-count="maxStreak">5</strong><span>最长连续天数</span></div>
+            <div class="inline-stat"><strong data-count="mainConversations">0</strong><span>主线探索对话</span></div>
+            <div class="inline-stat"><strong data-count="maxStreak">0</strong><span>最长连续天数</span></div>
           </div>
         </div>
         <div class="center-clear"></div>
         <div class="wing wing-right">
           <div class="metric-stack">
             <div class="metric-hero">
-              <strong><span id="s1-projects">10</span> 个项目</strong>
-              <span>本机沉淀的独立实验作品</span>
-              <span class="sub">从工具脚本到可视化界面，想法落地生根</span>
+              <strong><span id="s1-projects">0</span> 个项目</strong>
+              <span id="s1-proj-label">本机沉淀的独立实验作品</span>
+              <span class="sub" id="s1-proj-sub">从工具脚本到可视化界面，想法落地生根</span>
             </div>
             <div class="metric-hero">
-              <strong><span id="s1-subconvs">30</span> 场协同</strong>
-              <span>后台 Subagent 并行提速任务</span>
+              <strong><span id="s1-subconvs">0</span> 场协同</strong>
+              <span id="s1-sub-label">后台 Subagent 并行提速任务</span>
               <span class="sub">当前计划：<span id="s1-plan">Pro</span></span>
             </div>
           </div>
@@ -825,14 +827,14 @@
         <div class="wing wing-right">
           <div class="metric-stack">
             <div class="metric-hero">
-              <strong id="s2-earliest">12月8日 9:54</strong>
+              <strong id="s2-earliest">—</strong>
               <span>你今年最早一次线上启航</span>
-              <span class="sub">比闹钟更准时，比早咖更提神</span>
+              <span class="sub" id="s2-earliest-sub">比闹钟更准时，比早咖更提神</span>
             </div>
             <div class="metric-hero">
-              <strong id="s2-latest">12月7日 23:53</strong>
-              <span>最晚一次星夜灵感冲刺</span>
-              <span class="sub">上午 10 点与午后 14-17 点构成双高峰节律</span>
+              <strong id="s2-latest">—</strong>
+              <span id="s2-latest-label">最晚一次星夜灵感冲刺</span>
+              <span class="sub" id="s2-latest-sub">每一次灵感敲门，搭档都在原地接住</span>
             </div>
           </div>
         </div>
@@ -843,8 +845,8 @@
     <section class="slide" data-stage="3">
       <div class="dual-stage">
         <div class="wing wing-left">
-          <h2>累计吞吐 <span class="num" id="s3-tokens">2.49 亿</span> Token</h2>
-          <p>你发起了 <span class="num" data-count="modelTurns">1,611</span> 次模型推理与 <strong id="s3-user-turns">177</strong> 轮对话指令，通道全开，算力管够，每次碰撞都在加速构想落地。</p>
+          <h2>累计吞吐 <span class="num" id="s3-tokens">0</span> Token</h2>
+          <p id="s3-compute-prose">你发起了 <span class="num" data-count="modelTurns">0</span> 次模型推理与 <strong id="s3-user-turns">0</strong> 轮对话指令，通道全开，算力管够，每次碰撞都在加速构想落地。</p>
           <div class="airy-viz">
             <div class="bar-list" id="s3-token-bars"></div>
           </div>
@@ -853,14 +855,14 @@
         <div class="wing wing-right">
           <div class="metric-stack">
             <div class="metric-hero">
-              <strong id="s3-cache">89.9%</strong>
+              <strong id="s3-cache">0%</strong>
               <span>上下文缓存命中率</span>
               <span class="sub">让多轮深度迭代响应更快、算力更省流</span>
             </div>
             <div class="metric-hero">
-              <strong id="s3-books-num">276 部</strong>
+              <strong id="s3-books-num">0 部</strong>
               <span>约相当于通读《三体》体量</span>
-              <span class="sub" id="s3-output-note">累计生成逾 201 万输出 Token</span>
+              <span class="sub" id="s3-output-note">正在统计输出规模</span>
             </div>
           </div>
         </div>
@@ -872,20 +874,20 @@
       <div class="dual-stage mobile-bottom">
         <div class="wing wing-left">
           <h2>还记得 <span class="num" id="s4-date">高光日</span> 吗</h2>
-          <p>那是初遇星港便火力全开的一天。你在云端轨道上忘记了时间，把脑海里的创意一口气推向现实。</p>
-          <p class="note">那个让你全神贯注的项目，如今已经顺利上线并绽放了吗？</p>
+          <p id="s4-lead">那是灵感拉满、火力全开的一天。你在专注心流里忘记了时间，把脑海里的创意一口气推向现实。</p>
+          <p class="note" id="s4-question">那个让你全神贯注的项目，如今已经顺利落地并绽放了吗？</p>
         </div>
         <div class="center-clear"></div>
         <div class="wing wing-right">
           <div class="metric-stack">
             <div class="metric-hero">
-              <strong><span id="s4-hours">3.98</span> 小时</strong>
+              <strong><span id="s4-hours">0</span> 小时</strong>
               <span>单日高能专注沉浸时长</span>
-              <span class="sub" id="s4-tokens-note">当日吞吐 2,128 万 Token</span>
+              <span class="sub" id="s4-tokens-note">正在加载当日数据</span>
             </div>
             <div class="inline-stats">
-              <div class="inline-stat"><strong id="s4-steps">257</strong><span>连续推理轮次</span></div>
-              <div class="inline-stat"><strong id="s4-convs">9 条</strong><span>并行任务线</span></div>
+              <div class="inline-stat"><strong id="s4-steps">0</strong><span>连续推理轮次</span></div>
+              <div class="inline-stat"><strong id="s4-convs">0 条</strong><span>并行任务线</span></div>
             </div>
           </div>
         </div>
@@ -896,16 +898,16 @@
     <section class="slide" data-stage="5">
       <div class="dual-stage">
         <div class="wing wing-left">
-          <h2>最默契的主力模型是 <span class="num" id="s5-fav">Gemini 4 Neon</span></h2>
-          <p>在体验过的 <strong id="s5-mcount">2</strong> 款主力模型中，它陪伴了你 <strong id="s5-favdays">13</strong> 天，共响应 <strong id="s5-favturns">1,146</strong> 次深度思考。</p>
+          <h2>最默契的主力模型是 <span class="num" id="s5-fav">—</span></h2>
+          <p>在体验过的 <strong id="s5-mcount">0</strong> 款主力模型中，它陪伴了你 <strong id="s5-favdays">0</strong> 天，共响应 <strong id="s5-favturns">0</strong> 次深度思考。</p>
           <div class="airy-viz">
             <div class="bar-list" id="s5-model-bars"></div>
           </div>
         </div>
         <div class="center-clear"></div>
         <div class="wing wing-right">
-          <h2>最常编织的技术语言</h2>
-          <p class="note">跨前端界面、后端工程与系统工具，灵感不受技术栈设限。</p>
+          <h2 id="s5-domain-title">最常编织的技术语言</h2>
+          <p class="note" id="s5-domain-note">跨前端界面、后端工程与系统工具，灵感不受技术栈设限。</p>
           <div class="airy-viz">
             <div class="bar-list" id="s5-lang-bars"></div>
           </div>
@@ -917,14 +919,14 @@
     <section class="slide" data-stage="6">
       <div class="dual-stage">
         <div class="wing wing-left">
-          <h2>与工具链搭档协同作战 <span class="num" data-count="totalToolCalls">2,393</span> 次</h2>
-          <p>全年联动 MCP 服务 <strong id="s6-mcp">25</strong> 次（<span id="s6-mcp-names">portdock、rea</span>），唤醒 Subagent <strong id="s6-sub">30</strong> 次（<span id="s6-sub-names">browser、image-generator</span>）。</p>
+          <h2>与工具链搭档协同作战 <span style="white-space:nowrap"><span class="num" data-count="totalToolCalls">0</span> 次</span></h2>
+          <p id="s6-left-prose">全年联动 MCP 服务 <strong id="s6-mcp">0</strong> 次（<span id="s6-mcp-names">内置工具</span>），唤醒 Subagent <strong id="s6-sub">0</strong> 次（<span id="s6-sub-names">协作代理</span>）。</p>
           <div class="inline-stats" id="s6-top-tools"></div>
         </div>
         <div class="center-clear"></div>
         <div class="wing wing-right">
-          <h2>你最常对搭档说的话</h2>
-          <p class="note">每一句简短指令背后，都是一次推进创意向前的默契暗号。</p>
+          <h2 id="s6-right-title">你最常对搭档说的话</h2>
+          <p class="note" id="s6-phrase-note">每一句简短指令背后，都是一次推进创意向前的默契暗号。</p>
           <div class="phrase-list" id="s6-phrase-list"></div>
         </div>
       </div>
@@ -968,10 +970,10 @@
             <span>活跃黄金时段 <span id="s7-peak-range">10:00-11:00</span></span>
           </div>
           <div class="night-metric">
-            <strong id="s7-lang-top">JavaScript · Java · Rust</strong>
-            <span>年度主力技术栈</span>
+            <strong id="s7-lang-top">—</strong>
+            <span id="s7-domain-label">年度主力技术栈</span>
           </div>
-          <p style="font-size:var(--text-sm);color:rgba(203,213,225,0.75);">在中央典藏卡片上移动鼠标，即可触发 3D 磁吸倾斜与全息镭射高光。</p>
+          <p id="s7-author-hint" style="font-size:var(--text-sm);color:rgba(203,213,225,0.75);">在中央典藏卡片上移动鼠标，即可触发 3D 磁吸倾斜与全息镭射高光。</p>
         </div>
       </div>
     </section>
@@ -999,7 +1001,7 @@
     import gsap from 'gsap';
     import { CinemaWebGLEngine } from '/js/cinema-webgl.js';
     import { attachHoloTilt } from '/js/holo-tilt.js';
-    import { PERSONA_BY_ID, matchPersonaFromStats, getPersonaAuraSVG } from '/js/personas.js';
+    import { PERSONA_BY_ID, matchPersonaFromStats, resolvePersonaVariant, getPersonaAuraSVG } from '/js/personas.js';
 
     const AGENT_META = {
       antigravity: { name: 'Antigravity', land: 'Antigravity Land' },
@@ -1010,6 +1012,14 @@
       gemini: { name: 'Gemini CLI', land: 'Gemini Skypark' },
       'gemini-cli': { name: 'Gemini CLI', land: 'Gemini Skypark' },
       trae: { name: 'TRAE', land: 'TRAE Land' },
+      workbuddy: { name: 'WorkBuddy', land: 'WorkBuddy Land' },
+      codebuddy: { name: 'WorkBuddy', land: 'WorkBuddy Land' },
+      kimi: { name: 'Kimi Code', land: 'Kimi Land' },
+      'kimi-code': { name: 'Kimi Code', land: 'Kimi Land' },
+      'kimi-cli': { name: 'Kimi Code', land: 'Kimi Land' },
+      minimax: { name: 'MiniMax', land: 'MiniMax Land' },
+      mcode: { name: 'MiniMax', land: 'MiniMax Land' },
+      'minimax-code': { name: 'MiniMax', land: 'MiniMax Land' },
       windsurf: { name: 'Windsurf', land: 'Windsurf Bay' },
       cline: { name: 'Cline', land: 'Cline Harbor' },
       opencode: { name: 'OpenCode', land: 'OpenCode Park' },
@@ -1051,6 +1061,8 @@
       document.getElementById('cover-title').textContent = fullTitle;
       const privEl = document.getElementById('privacy-agent-name');
       if (privEl) privEl.textContent = branding.name;
+      const s1AgentEl = document.getElementById('s1-agent-name');
+      if (s1AgentEl) s1AgentEl.textContent = branding.name;
       document.getElementById('holo-mascot-img').alt = `${branding.name} 年度角色形象`;
     }
 
@@ -1187,6 +1199,9 @@
 
     function hydrate(data) {
       report = data;
+      const isOffice = data.profile === 'office';
+      const cc = data.customCopy && typeof data.customCopy === 'object' ? data.customCopy : {};
+
       // Auto-detect Agent branding from JSON when URL doesn't explicitly override ?agent=
       applyBrandingUI(resolveAgentBranding(urlAgentParam || data.agentId, data));
       const [, sm, sd] = data.period.start.split('-');
@@ -1194,23 +1209,45 @@
       const startLabel = `${Number(sm)}月${Number(sd)}日`;
       const endLabel = `${Number(em)}月${Number(ed)}日`;
 
+      if (cc.coverSub) {
+        document.getElementById('cover-sub').textContent = cc.coverSub;
+      } else if (isOffice) {
+        document.getElementById('cover-sub').textContent = '基于你本机真实对话与办公协作轨迹生成的年度效率记忆';
+      }
+
       document.getElementById('s1-user').textContent = data.user.name;
       document.getElementById('s1-first-date').textContent = startLabel;
       document.getElementById('s1-projects').textContent = data.journey.scratchProjects;
       document.getElementById('s1-subconvs').textContent = data.journey.subagentConversations;
       document.getElementById('s1-plan').textContent = data.user.plan;
+      if (isOffice) {
+        document.getElementById('s1-proj-label').textContent = '本机沉淀的专项工作空间';
+        document.getElementById('s1-proj-sub').textContent = '从资料调研到文档成稿，每个任务有迹可循';
+        document.getElementById('s1-sub-label').textContent = 'AI 助手并行提速与专项协同';
+      }
+      if (cc.journeyNote) document.getElementById('s1-note').textContent = cc.journeyNote;
 
       document.getElementById('s2-clock-title').textContent = data.clock.title;
       document.getElementById('s2-peak-range').textContent = data.clock.peakHourRange;
       if (data.clock.copy) document.getElementById('s2-clock-copy').textContent = `${data.clock.copy}。`;
-      document.getElementById('s2-earliest').textContent = data.clock.earliest.label;
-      if (data.clock.latestNight) {
+      document.getElementById('s2-earliest').textContent = data.clock.earliest?.label || '—';
+      if (data.clock.latestNight?.label) {
         document.getElementById('s2-latest').textContent = data.clock.latestNight.label;
+        document.getElementById('s2-latest-label').textContent = '最晚一次星夜灵感冲刺';
+      } else {
+        document.getElementById('s2-latest').textContent = '零熬夜达人';
+        document.getElementById('s2-latest-label').textContent = '全年无 20:00 后熬夜记录';
+      }
+      if (cc.clockNote) {
+        document.getElementById('s2-latest-sub').textContent = cc.clockNote;
+      } else if (!data.clock.latestNight?.label) {
+        document.getElementById('s2-latest-sub').textContent = '作息超规律，白天高效输出、晚上准点休息';
       }
       buildHourlyChart(data.clock.hourly);
 
       document.getElementById('s3-tokens').textContent = formatTokensCN(data.compute.totalTokens);
       document.getElementById('s3-user-turns').textContent = data.compute.userTurns;
+      if (cc.computeNote) document.getElementById('s3-compute-prose').textContent = cc.computeNote;
       document.getElementById('s3-cache').textContent = `${data.compute.cacheHitRate}%`;
       document.getElementById('s3-books-num').textContent = `${Math.round(data.compute.booksEquivalent)} 部`;
       document.getElementById('s3-output-note').textContent = `累计生成约 ${formatTokensCN(data.compute.outputTokens)} 输出 Token`;
@@ -1234,6 +1271,18 @@
       document.getElementById('s4-convs').textContent = `${data.peakDay.conversations} 条`;
       if (data.peakDay.tokens) {
         document.getElementById('s4-tokens-note').textContent = `当日吞吐 ${formatTokensCN(data.peakDay.tokens)} Token`;
+      } else {
+        document.getElementById('s4-tokens-note').textContent = `当日完成 ${data.peakDay.modelTurns} 轮深度交互`;
+      }
+      if (cc.peakDayLead) {
+        document.getElementById('s4-lead').textContent = cc.peakDayLead;
+      } else if (isOffice) {
+        document.getElementById('s4-lead').textContent = '那是效率火力全开的一天。你和 AI 搭档默契接力，把繁杂资料一口气打磨成高光成果。';
+      }
+      if (cc.peakDayQuestion) {
+        document.getElementById('s4-question').textContent = cc.peakDayQuestion;
+      } else if (isOffice) {
+        document.getElementById('s4-question').textContent = '那份让你全神贯注打磨的成果，如今已经顺利交付并收获好评了吗？';
       }
 
       document.getElementById('s5-mcount').textContent = data.models.count;
@@ -1252,38 +1301,100 @@
         `;
       }).join('');
 
-      const maxLang = Math.max(...data.models.languages.map((l) => l.count), 1);
-      document.getElementById('s5-lang-bars').innerHTML = data.models.languages.slice(0, 5).map((l) => `
-        <div class="bar-row">
-          <div class="bar-meta"><span>${l.name}</span><span>${l.count} 次触达</span></div>
-          <div class="bar-track"><div class="bar-fill" data-pct="${Math.round((l.count / maxLang) * 100)}"></div></div>
-        </div>
-      `).join('');
+      if (isOffice) {
+        document.getElementById('s5-domain-title').textContent = '最常驾驭的创作载体';
+        document.getElementById('s5-domain-note').textContent = '从深度文档、数据表格到视觉演示，让每一次表达都更有质感。';
+      }
+      if (cc.domainNote) document.getElementById('s5-domain-note').textContent = cc.domainNote;
 
-      document.getElementById('s6-mcp').textContent = data.toolchain.mcpToolCalls;
-      document.getElementById('s6-mcp-names').textContent = data.toolchain.mcpServers.map((m) => m.name).join('、') || '内置工具';
-      document.getElementById('s6-sub').textContent = data.toolchain.subagentInvocations;
-      document.getElementById('s6-sub-names').textContent = data.toolchain.subagents.map((s) => s.name).join('、') || '协作代理';
+      const domainItems = (isOffice && data.models.domains?.length ? data.models.domains : data.models.languages) || [];
+      const maxLang = Math.max(...domainItems.map((l) => l.count), 1);
+      document.getElementById('s5-lang-bars').innerHTML = domainItems.length
+        ? domainItems.slice(0, 5).map((l) => `
+            <div class="bar-row">
+              <div class="bar-meta"><span>${l.name}</span><span>${l.count} 次触达</span></div>
+              <div class="bar-track"><div class="bar-fill" data-pct="${Math.round((l.count / maxLang) * 100)}"></div></div>
+            </div>
+          `).join('')
+        : `<p class="note">${isOffice ? '今年以对话思考、资料检索与灵感共创为主。' : '今年以架构对话、思路拆解与多轮推理为主。'}</p>`;
+
+      const leftProse = document.getElementById('s6-left-prose');
+      const mcpCnt = data.toolchain.mcpToolCalls || 0;
+      const subCnt = data.toolchain.subagentInvocations || 0;
+      const mcpNames = data.toolchain.mcpServers.map((m) => m.name).join('、');
+      const subNames = data.toolchain.subagents.map((s) => s.name).join('、');
+      if (mcpCnt > 0 && subCnt > 0) {
+        leftProse.innerHTML = `全年联动 MCP 服务 <strong>${mcpCnt}</strong> 次（${mcpNames || '外部扩展'}），唤醒 ${isOffice ? '协作助手' : 'Subagent'} <strong>${subCnt}</strong> 次（${subNames || '并行任务'}）。`;
+      } else if (mcpCnt > 0) {
+        leftProse.innerHTML = `全年联动 MCP 服务 <strong>${mcpCnt}</strong> 次（${mcpNames || '外部扩展'}），把跨工具工作流无缝串成一条线。`;
+      } else if (subCnt > 0) {
+        leftProse.innerHTML = `全年调动 <strong>${data.toolchain.tools.length || 1}</strong> 类内置工具模块，并拆解发起 <strong>${subCnt}</strong> 次并行任务协同，把复杂步骤逐一自动跑通。`;
+      } else {
+        leftProse.innerHTML = `全年高频调动 <strong>${data.toolchain.tools.length || 1}</strong> 类内置工具模块，让每一次想法都能稳步落地。`;
+      }
       document.getElementById('s6-top-tools').innerHTML = data.toolchain.tools.slice(0, 3).map((t) => `
         <div class="inline-stat"><strong>${t.count}</strong><span>${t.name}</span></div>
       `).join('');
-      document.getElementById('s6-phrase-list').innerHTML = data.toolchain.catchphrases.slice(0, 5).map((c) => `
-        <div class="phrase-row"><span class="phrase-word">「${c.label}」</span><span class="phrase-count">${c.count} 次</span></div>
-      `).join('');
+
+      const phrases = data.toolchain.catchphrases || [];
+      const rightTitleEl = document.getElementById('s6-right-title');
+      const phraseNoteEl = document.getElementById('s6-phrase-note');
+      const phraseListEl = document.getElementById('s6-phrase-list');
+
+      if (phrases.length >= 2) {
+        rightTitleEl.textContent = '你最常对搭档说的话';
+        phraseNoteEl.textContent = cc.phraseNote || '每一句简短指令背后，都是一次推进创意向前的默契暗号。';
+        phraseListEl.innerHTML = phrases.slice(0, 5).map((c) => `
+          <div class="phrase-row"><span class="phrase-word">「${c.label}」</span><span class="phrase-count">${c.count} 次</span></div>
+        `).join('');
+      } else {
+        // Auto-switch to real computed Collaboration Rhythm Profile (100% real ratios, zero fabrication!)
+        const leverage = Math.max(1, Math.round((data.compute.modelTurns || 1) / Math.max(data.compute.userTurns || 1, 1)));
+        const tokPerConv = formatTokensCN(Math.round((data.compute.totalTokens || 0) / Math.max(data.journey.mainConversations || 1, 1)));
+        const topTool = data.toolchain.tools[0];
+        const topToolPct = topTool && data.toolchain.totalToolCalls > 0
+          ? Math.round((topTool.count / data.toolchain.totalToolCalls) * 100)
+          : 0;
+        const rhythmRows = [
+          { label: '单轮指令撬动执行', val: `${leverage} 步响应` },
+          { label: '场均深度上下文', val: `${tokPerConv} Token` },
+          topTool ? { label: `最信赖能力 · ${topTool.name}`, val: `占比 ${topToolPct}%` } : null,
+          { label: '上下文记忆复用率', val: `${data.compute.cacheHitRate}%` },
+        ].filter(Boolean);
+
+        rightTitleEl.textContent = '你的协作默契画像';
+        phraseNoteEl.textContent = cc.phraseNote || (
+          isOffice
+            ? '不靠固定口头禅，你习惯用精炼指令一次把任务交付到位。'
+            : '不靠套路化的口头禅，每一次指令都精准直达核心目标。'
+        );
+        phraseListEl.innerHTML = rhythmRows.map((r) => `
+          <div class="phrase-row"><span class="phrase-word">${r.label}</span><span class="phrase-count">${r.val}</span></div>
+        `).join('');
+      }
 
       document.getElementById('s7-user').textContent = data.user.name;
-      document.getElementById('s7-summary-prose').textContent = `从 ${startLabel} 到 ${endLabel}，你以 ${formatTokensCN(data.compute.totalTokens)} Token 与 ${data.toolchain.totalToolCalls.toLocaleString()} 次工具协同，把天马行空的构想逐一变成了触手可及的作品。`;
+      document.getElementById('s7-summary-prose').textContent = cc.finaleSummary || (
+        isOffice
+          ? `从 ${startLabel} 到 ${endLabel}，你以 ${formatTokensCN(data.compute.totalTokens)} Token 与 ${data.toolchain.totalToolCalls.toLocaleString()} 次智能协同，把繁杂的工作流化作了一件件值得珍藏的成果。`
+          : `从 ${startLabel} 到 ${endLabel}，你以 ${formatTokensCN(data.compute.totalTokens)} Token 与 ${data.toolchain.totalToolCalls.toLocaleString()} 次工具协同，把天马行空的构想逐一变成了触手可及的作品。`
+      );
       document.getElementById('s7-fav-model').textContent = data.models.favorite.name;
       document.getElementById('s7-clock-badge').textContent = data.clock.title;
       document.getElementById('s7-peak-range').textContent = data.clock.peakHourRange;
-      document.getElementById('s7-lang-top').textContent = data.models.languages.slice(0, 3).map((l) => l.name).join(' · ');
-      const matched = overridePersonaId ? PERSONA_BY_ID[overridePersonaId] : matchPersonaFromStats(data);
+      document.getElementById('s7-domain-label').textContent = isOffice ? '年度主力创作领域' : '年度主力技术栈';
+      document.getElementById('s7-lang-top').textContent = domainItems.slice(0, 3).map((l) => l.name).join(' · ') || (isOffice ? '智能办公 · 灵感共创' : '全栈探索 · 创意实验');
+      if (Object.keys(cc).length > 0) {
+        document.getElementById('s7-author-hint').textContent = `✨ 本报告专属评语由你的本地 ${meta.name} 结合年度轨迹现场执笔；移动鼠标可触发 3D 全息倾角。`;
+      }
+      const baseMatched = overridePersonaId ? PERSONA_BY_ID[overridePersonaId] : matchPersonaFromStats(data);
+      const matched = resolvePersonaVariant(baseMatched, data.profile || 'developer', overridePersonaId ? null : cc);
       applyPersonaCardTheme(matched);
       document.getElementById('s7-metrics').innerHTML = `
         <div class="holo-metric"><strong style="color:${matched.accent}">${data.journey.activeDays} 天</strong><span>活跃足迹</span></div>
         <div class="holo-metric"><strong style="color:${matched.accent}">${formatTokensCN(data.compute.totalTokens)}</strong><span>Token</span></div>
         <div class="holo-metric"><strong style="color:${matched.accent}">${data.toolchain.totalToolCalls}</strong><span>工具调用</span></div>
-        <div class="holo-metric"><strong style="color:${matched.accent}">${data.toolchain.subagentInvocations} 次</strong><span>子代理</span></div>
+        <div class="holo-metric"><strong style="color:${matched.accent}">${data.toolchain.subagentInvocations} 次</strong><span>${isOffice ? '并行协作' : '子代理'}</span></div>
       `;
     }
 
@@ -1533,13 +1644,120 @@
     });
 
     engine.currentId = initialStageParam;
-    fetch('/data/agy-2026-report.json')
-      .then((r) => r.json())
-      .then((data) => {
-        hydrate(data);
-        if (initialStageParam > 0) goToStage(initialStageParam);
-        else animateSlideEntrance(0);
-      });
+
+    function base64UrlToBytes(b64u) {
+      const b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const bin = atob(b64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decodeReportFromHash() {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (!hash) return null;
+      const hp = new URLSearchParams(hash);
+      const zdata = hp.get('zdata');
+      if (zdata && typeof DecompressionStream !== 'undefined') {
+        try {
+          const bytes = base64UrlToBytes(zdata);
+          const ds = new DecompressionStream('deflate-raw');
+          const stream = new Blob([bytes]).stream().pipeThrough(ds);
+          const text = await new Response(stream).text();
+          return JSON.parse(text);
+        } catch (err) {
+          console.warn('Failed to decode #zdata:', err);
+        }
+      }
+      const rawData = hp.get('data');
+      if (rawData) {
+        try {
+          const bytes = base64UrlToBytes(rawData);
+          const text = new TextDecoder().decode(bytes);
+          return JSON.parse(text);
+        } catch (err) {
+          console.warn('Failed to decode #data:', err);
+        }
+      }
+      return null;
+    }
+
+    function applyImportedReport(data, sourceLabel) {
+      if (!data || !data.journey || !data.compute || !data.clock) {
+        showToast('JSON 格式不匹配，请选择扫描生成的报告文件');
+        return;
+      }
+      hydrate(data);
+      goToStage(1);
+      showToast(`已纯本地载入 ${data.agentName || 'Agent'} 年度报告（${sourceLabel}）`);
+    }
+
+    const importBtn = document.getElementById('import-json-btn');
+    const importInput = document.getElementById('import-json-input');
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyImportedReport(JSON.parse(String(reader.result || '')), file.name);
+        } catch {
+          showToast('无法解析该 JSON 文件');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      importInput.value = '';
+    });
+
+    // Support drag-and-drop of local report JSON anywhere on the page (100% browser-local)
+    window.addEventListener('dragover', (e) => { e.preventDefault(); });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer?.files?.[0];
+      if (!file || !file.name.toLowerCase().endsWith('.json')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyImportedReport(JSON.parse(String(reader.result || '')), file.name);
+        } catch {
+          showToast('无法解析拖入的 JSON 文件');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    window.addEventListener('hashchange', async () => {
+      const fromHash = await decodeReportFromHash();
+      if (fromHash) applyImportedReport(fromHash, 'URL 本地解码');
+    });
+
+    async function loadInitialReport() {
+      const fromHash = await decodeReportFromHash();
+      if (fromHash) return { data: fromHash, isDemo: false };
+
+      for (const candidate of ['/data/agy-2026-report.json', '/data/demo-2026-report.json']) {
+        try {
+          const res = await fetch(candidate);
+          if (res.ok) {
+            const json = await res.json();
+            return { data: json, isDemo: candidate.includes('demo-') };
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    loadInitialReport().then((loaded) => {
+      if (!loaded?.data) return;
+      hydrate(loaded.data);
+      if (initialStageParam > 0) goToStage(initialStageParam);
+      else animateSlideEntrance(0);
+      if (loaded.isDemo) {
+        setTimeout(() => showToast('当前为示例数据 · 点击「导入本地 JSON」或运行本地 CLI 查看你的专属报告'), 1100);
+      }
+    });
   </script>
 </body>
 </html>

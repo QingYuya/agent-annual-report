@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
-  "description": "One-sentence universal interactive 2026 annual report generator for any AI Coding Agent (Antigravity, Claude Code, Codex, Cursor, TRAE, Gemini CLI, Git) with cinema WebGL, 10-persona holographic blind-box cards, CLI, and MCP server.",
+  "description": "One-sentence universal interactive 2026 annual report generator for any AI Coding Agent (Antigravity, Claude Code, Codex, Cursor, TRAE, WorkBuddy, Kimi Code, MiniMax, Gemini CLI, Git) with cinema WebGL, 10-persona holographic blind-box cards, CLI, and MCP server.",
   "keywords": [
     "ai-agent",
     "annual-report",
@@ -11,6 +11,9 @@
     "claude-code",
     "cursor",
     "trae",
+    "workbuddy",
+    "kimi",
+    "minimax",
     "codex",
     "antigravity",
     "gemini-cli",

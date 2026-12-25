@@ -83,14 +83,16 @@ const TOOL_CATEGORY = (name) => {
 };
 
 const CATCHPHRASE_PATTERNS = [
-  { label: '先出图', re: /先出图|出个图|设计图|效果图/ },
-  { label: '看看报错', re: /报错|错误|失败|bug|修复|不行/i },
-  { label: '再优化一下', re: /优化|改进|调整|好看|精致|丝滑/ },
-  { label: '帮我分析', re: /分析|逆向|看看|拆解|调研|研究/ },
-  { label: '继续', re: /继续|可以|没问题|确认|开始吧|开始制作/ },
-  { label: '生成页面', re: /页面|网页|界面|UI|前端|交互/i },
-  { label: '打包插件', re: /插件|skill|mcp|打包/i },
-  { label: '中文', re: /中文|汉化|翻译/ },
+  { label: '帮我', re: /帮我/ },
+  { label: '继续', re: /继续/ },
+  { label: '优化', re: /优化/ },
+  { label: '分析', re: /分析/ },
+  { label: '报错', re: /报错/ },
+  { label: '修复', re: /修复/ },
+  { label: '总结', re: /总结/ },
+  { label: '翻译', re: /翻译/ },
+  { label: '可以', re: /可以/ },
+  { label: '确认', re: /确认/ },
 ];
 
 export function scanAntigravity() {
@@ -308,7 +310,8 @@ export function scanAntigravity() {
   const todayKey = toLocalDateParts(new Date().toISOString())?.dateKey || new Date().toISOString().slice(0, 10);
   const effectiveFirstDate = archiveFirstDate && (!firstDateKey || archiveFirstDate < firstDateKey) ? archiveFirstDate : (firstDateKey || todayKey);
   const effectiveEndDate = sortedDays[sortedDays.length - 1] || todayKey;
-  const endDateObj = new Date(`${effectiveEndDate}T00:00:00Z`);
+  const refEndDate = todayKey >= effectiveEndDate ? todayKey : effectiveEndDate;
+  const endDateObj = new Date(`${refEndDate}T00:00:00Z`);
   const firstDateObj = new Date(`${effectiveFirstDate}T00:00:00Z`);
   const daysSinceFirst = Math.max(1, Math.floor((endDateObj.getTime() - firstDateObj.getTime()) / (86400 * 1000)) + 1);
 
@@ -367,7 +370,7 @@ export function scanAntigravity() {
   function getClockTitle(h) {
     if (h >= 6 && h < 11) return { title: '晨曦早航家', copy: '晨光刚洒进代码库，你的灵感就已经满电起飞' };
     if (h >= 11 && h < 14) return { title: '正午冲浪手', copy: '别人还在纠结午饭吃什么，你的需求已经丝滑落地' };
-    if (h >= 14 && h < 18) return { title: '午后漫游家', copy: '午后的星港打了个盹，你的进度条和思维还醒着' };
+    if (h >= 14 && h < 18) return { title: '午后漫游家', copy: '午后的阳光让人犯困，你的进度条和思维却始终在线' };
     if (h >= 18 && h < 22) return { title: '暮色建造师', copy: '夜幕降临时，你才真正开启高能输出模式' };
     return { title: '深夜炼金师', copy: '万籁俱寂的星夜，是你和 Agent 最默契的黄金时段' };
   }
@@ -402,12 +405,14 @@ export function scanAntigravity() {
     .slice(0, 5)
     .map(([name, count]) => ({ name, count }));
 
-  // Catchphrases ranked
-  const catchphrasesRanked = Object.entries(catchphraseCounts)
-    .filter(([, count]) => count > 0)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([label, count]) => ({ label, count }));
+  // Catchphrases ranked (only when >= 5 real user turns and exact keyword count >= 2)
+  const catchphrasesRanked = userTurns < 5
+    ? []
+    : Object.entries(catchphraseCounts)
+        .filter(([, count]) => count >= 2)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([label, count]) => ({ label, count }));
 
   // Scratch projects count
   const scratchProjects = fs.existsSync(SCRATCH_DIR)
@@ -419,7 +424,7 @@ export function scanAntigravity() {
     id: 'multi_agent_architect',
     title: '多核星航架构师',
     en: 'MULTI-AGENT ARCHITECT',
-    desc: '调度 Subagent 与 MCP 如同指挥交响乐团，灵感刚落地，星港已建成。',
+    desc: '调度 Subagent 与 MCP 如同指挥交响乐团，灵感刚落地，作品已成型。',
   };
   if (subagentInvocations >= 15 || mcpToolCalls >= 30) {
     persona = {
@@ -433,7 +438,7 @@ export function scanAntigravity() {
       id: 'warp_builder',
       title: '超频建造师',
       en: 'HYPERDRIVE BUILDER',
-      desc: '算力全开，上下文拉满，别人在构思原型，你已经把整座星港造好了。',
+      desc: '算力全开，上下文拉满，别人在构思原型，你已经把整套作品造好了。',
     };
   }
 

@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { detectInstalledAgents, scanAgentUsage } from './scanners.mjs';
-import { PERSONAS, PERSONA_BY_ID, matchPersonaFromStats } from '../public/js/personas.js';
+import { detectInstalledAgents, scanAgentUsage, applyProfileMode } from './scanners.mjs';
+import { PERSONAS, PERSONA_BY_ID, matchPersonaFromStats, resolvePersonaVariant } from '../public/js/personas.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
@@ -18,7 +18,10 @@ const AGENT_THEMES_SUMMARY = [
   { id: 'codex', name: 'Codex', land: 'Codex Lab Park', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
   { id: 'cursor', name: 'Cursor', land: 'Cursor City', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
   { id: 'gemini', name: 'Gemini CLI', land: 'Gemini Skypark', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
-  { id: 'trae', name: 'TRAE / Custom', land: 'TRAE Land', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
+  { id: 'trae', name: 'TRAE', land: 'TRAE Land', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
+  { id: 'workbuddy', name: 'WorkBuddy', land: 'WorkBuddy Land', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
+  { id: 'kimi', name: 'Kimi Code', land: 'Kimi Land', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
+  { id: 'minimax', name: 'MiniMax', land: 'MiniMax Land', style: '统一官方 AGY 星辰萌宠（10 款满图鉴盲盒）' },
 ];
 
 const server = new McpServer({
@@ -76,14 +79,15 @@ server.tool(
 
 server.tool(
   'scan_agent_usage',
-  '在本地离线安全扫描指定 AI Agent（antigravity / claude / codex / cursor / git）的使用元数据，返回年度统计 JSON 与自动匹配的 10 款年度角色之一（严禁读取或上传任何源码）。',
+  '在本地离线安全扫描指定 AI Agent（antigravity / claude / codex / cursor / gemini / trae / workbuddy / kimi / minimax / git / auto）的使用元数据，返回年度统计 JSON 与自动匹配的 10 款年度角色之一（严禁读取或上传任何源码）。',
   {
-    agent_type: z.enum(['antigravity', 'claude', 'codex', 'cursor', 'gemini', 'trae', 'git']).default('antigravity'),
+    agent_type: z.enum(['auto', 'antigravity', 'claude', 'codex', 'cursor', 'gemini', 'trae', 'workbuddy', 'kimi', 'minimax', 'git']).default('auto'),
     year: z.number().int().min(2020).max(2035).optional(),
+    mode: z.enum(['auto', 'developer', 'office']).optional().describe('可选：auto（自动识别开发/办公场景）、developer 或 office'),
     custom_dir: z.string().optional().describe('可选：自定义日志目录或 Git 仓库绝对路径'),
   },
-  async ({ agent_type, year, custom_dir }) => {
-    const report = scanAgentUsage(agent_type, { year, customDir: custom_dir, repoPath: custom_dir });
+  async ({ agent_type, year, mode, custom_dir }) => {
+    const report = scanAgentUsage(agent_type, { year, mode, customDir: custom_dir, repoPath: custom_dir });
     const artSpecs = fs.existsSync(ART_SPECS_PATH) ? JSON.parse(fs.readFileSync(ART_SPECS_PATH, 'utf8')) : null;
     const matchedSpec = artSpecs?.personas?.find((p) => p.id === report.persona?.id) || null;
 
@@ -110,9 +114,10 @@ server.tool(
   'generate_annual_report',
   '将扫描结果或 Agent 自行整理/定制的年度数据 JSON 注入交互式 2026 Agent Land 电影级网页，支持切换 Agent 形象皮肤与 10 种年度角色（或传入自定义角色称号/评语），返回可立即预览的链接与数据文件路径。',
   {
-    agent_id: z.string().default('antigravity').describe('Agent 标识（如 antigravity / claude / codex / cursor / gemini / trae / windsurf 或任意自定义名称）'),
+    agent_id: z.string().default('antigravity').describe('Agent 标识（如 antigravity / claude / codex / cursor / gemini / trae / workbuddy / kimi / minimax 或任意自定义名称）'),
     agent_name: z.string().optional().describe('可选：自定义 Agent 显示名，会自动同步到网页左上角与隐私说明'),
-    land_name: z.string().optional().describe('可选：自定义乐园名称（如 Windsurf Bay / MyAgent Land），会自动同步到网页左上角、封面大标题与海报'),
+    land_name: z.string().optional().describe('可选：自定义乐园名称（如 WorkBuddy Land / Windsurf Bay），会自动同步到网页左上角、封面大标题与海报'),
+    mode: z.enum(['auto', 'developer', 'office']).optional().describe('可选：auto（自动识别研发/办公）、developer 或 office'),
     report_json: z.string().optional().describe('可选：完整年度统计 JSON 字符串；留空则自动执行本机扫描'),
     persona_id: z.string().optional().describe('可选：指定 10 种内置角色 ID 之一'),
     custom_persona: z
@@ -123,11 +128,31 @@ server.tool(
       })
       .optional()
       .describe('可选：由调用方 Agent 现场创作的专属年度角色称号与走心评语'),
+    custom_copy: z
+      .object({
+        coverSub: z.string().optional().describe('封面副标题'),
+        journeyNote: z.string().optional().describe('第 1 章左翼的走心短评'),
+        clockNote: z.string().optional().describe('第 2 章右翼对作息节律的调侃/评价'),
+        computeNote: z.string().optional().describe('第 3 章对算力消耗的个性点评'),
+        peakDayLead: z.string().optional().describe('第 4 章最拼那一天的回忆文案'),
+        peakDayQuestion: z.string().optional().describe('第 4 章收尾的走心一问'),
+        domainNote: z.string().optional().describe('第 5 章右翼对主力技术栈或办公创作领域的点评'),
+        phraseNote: z.string().optional().describe('第 6 章右翼对口头禅与协作默契的调侃'),
+        finaleSummary: z.string().optional().describe('第 7 章左翼的年度封存总评'),
+        personaTitle: z.string().optional().describe('可选：Agent 现场创作的专属角色中文称号'),
+        personaEn: z.string().optional().describe('可选：Agent 现场创作的专属角色英文副标'),
+        personaDesc: z.string().optional().describe('可选：Agent 现场创作的专属角色评语'),
+      })
+      .optional()
+      .describe('强烈推荐！由使用者本地 Agent 结合真实统计数据现场执笔的个性化章节评语，让每份年度报告独一无二'),
     port: z.number().int().default(4176),
   },
-  async ({ agent_id, agent_name, land_name, report_json, persona_id, custom_persona, port }) => {
-    let report = report_json ? JSON.parse(report_json) : scanAgentUsage(agent_id);
-    const matched = persona_id && PERSONA_BY_ID[persona_id] ? PERSONA_BY_ID[persona_id] : matchPersonaFromStats(report);
+  async ({ agent_id, agent_name, land_name, mode, report_json, persona_id, custom_persona, custom_copy, port }) => {
+    let report = report_json ? JSON.parse(report_json) : scanAgentUsage(agent_id, { mode });
+    if (mode) applyProfileMode(report, mode);
+    if (custom_copy) report.customCopy = { ...(report.customCopy || {}), ...custom_copy };
+    const baseMatched = persona_id && PERSONA_BY_ID[persona_id] ? PERSONA_BY_ID[persona_id] : matchPersonaFromStats(report);
+    const matched = resolvePersonaVariant(baseMatched, report.profile || 'developer', report.customCopy);
     report.agentId = agent_id;
     if (agent_name) report.agentName = agent_name;
     if (land_name) report.landName = land_name;
